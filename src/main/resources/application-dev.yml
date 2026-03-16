@@ -1,0 +1,15 @@
+# Development profile - uses mock email service
+logging:
+  level:
+    core.common.identity.authentication.service.EmailServiceImpl: INFO
+    core.common.identity.authentication.service.OtpServiceImpl: DEBUG
+    core.common.identity.authentication.security.service.UserServiceImpl: DEBUG
+
+# Override email service to use mock implementation  
+otp:
+  email:
+    mock: true # Set to false when you want to send real emails
+  expiry-minutes: 5
+  max-attempts: 5
+  max-resend: 3
+  max-requests-per-hour: 5

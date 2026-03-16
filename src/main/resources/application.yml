@@ -1,0 +1,176 @@
+server:
+  port: 8888
+  http2:
+    enabled: true
+  forward-headers-strategy: framework
+spring:
+  profiles:
+    active: dev
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://127.0.0.1:5432/dbtest}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:capstone2025@mcs}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      pool-name: SpringBootBoilerplateHikariPool
+  flyway:
+    enabled: false
+    locations: classpath:flyway
+    baseline-on-migrate: true
+
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        hbm2ddl:
+          auto: none
+        schema_management:
+          hbm2ddl:
+            connection:
+              charset: UTF-8
+        jdbc:
+          lob:
+            non_contextual_creation: true
+    open-in-view: false
+    show-sql: true
+
+  # Email configuration (mock mode for testing)
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: thahiostream@gmail.com
+    password: znjd ovnx llvy tfux
+    properties:
+
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+          ssl:
+            trust: smtp.gmail.com
+            checkserveridentity: false
+          timeout: 5000
+          writetimeout: 5000
+          connectiontimeout: 5000
+  jta:
+    enabled: false
+  messages:
+    basename: locales.messages
+    encoding: UTF-8
+
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            google:
+ 		 client-id: ${GOOGLE_CLIENT_ID}
+ 		 client-secret: ${GOOGLE_CLIENT_SECRET}
+#            redirect-uri: "{baseUrl}/login/oauth2/code/google"
+            redirect-uri: "https://authen-mc.money-care.com.vn/login/oauth2/code/{registrationId}"
+            scope: email,profile
+          facebook:
+           google:
+  client-id: ${GOOGLE_CLIENT_ID}
+  client-secret: ${GOOGLE_CLIENT_SECRET}	
+            client-name: Facebook
+            provider: facebook
+            scope: public_profile,email
+            redirect-uri: "https://authen-mc.money-care.com.vn/login/oauth2/code/{registrationId}"
+          zalo:
+          google:
+  client-id: ${GOOGLE_CLIENT_ID}
+  client-secret: ${GOOGLE_CLIENT_SECRET}
+            client-name: Zalo
+            provider: zalo
+            authorization-grant-type: authorization_code
+            client-authentication-method: post
+            redirect-uri: "https://authen-mc.money-care.com.vn/login/oauth2/code/{registrationId}"
+            scope: phone,profile
+        provider:
+          zalo:
+            authorization-uri: https://oauth.zaloapp.com/v4/permission
+            token-uri: https://oauth.zaloapp.com/v4/access_token
+            user-info-uri: https://graph.zalo.me/v2.0/me?fields=id,name,picture,phone_number
+            user-name-attribute: id
+          facebook:
+            authorization-uri: https://www.facebook.com/v20.0/dialog/oauth
+            token-uri: https://graph.facebook.com/v20.0/oauth/access_token
+            user-info-uri: https://graph.facebook.com/me?fields=id,name,email,picture
+            user-name-attribute: id
+
+springdoc:
+  show-actuator: true
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+    groups:
+      enabled: true
+    format:
+      yaml:
+        enabled: true
+
+management:
+  endpoint:
+    health:
+      show-details: ALWAYS
+      probes:
+        enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+logging:
+  level:
+    org.springframework.security.oauth2.client: DEBUG
+    org.springframework.context.support: DEBUG
+    org.springframework: INFO
+    core.common.identity.authentication: INFO
+    org.springframework.security: DEBUG
+    org.springframework.web.filter: DEBUG
+
+my:
+  upload-size: 15 #${config.maxUploadSize}
+  service-url: http://google.com #${config.serviceUrl}
+## FIXME : Customize JWT token and Swagger information for your application
+
+jwt:
+  secretKey: secret
+  issuer: vietduc
+  expirationMinute: 1440
+
+feign:
+  client:
+    config:
+      default:
+        connectTimeout: 3000
+        readTimeout: 5000
+
+swagger:
+  contact-name: Duc Genc
+  contact-mail: omer@Ducgenc.com
+  contact-url: https://Ducgenc.com
+  app-name: Spring Boot Boilerplate Project
+  app-description: "Spring Boot Boilerplate is a starter kit. This project includes : Spring Boot(3.4.0), Spring Data JPA, Spring Validation, Spring Security + JWT Token, PostgreSQL, Mapstruct, Lombok, Swagger (Open API)"
+  app-version: 3.4.0
+  app-license-url: https://www.apache.org/licenses/LICENSE-2.0.html
+  app-license: Apache 2.0
+user:
+  management:
+    url: https://user-mc.money-care.com.vn
+
+oauth2:
+  redirect:
+    base-url: https://mc.money-care.com.vn
+    success-path: /dashboard
+    failure-path: /sign-in
+
+zalo:
+  proxy:
+    host: 36.50.176.140
+    port: 3128
+
